@@ -4,6 +4,30 @@
 
 Каркас для автоматизации находится в корне репозитория.
 
+## Решение кандидата
+
+| Документ | Содержание                                                                                                                 |
+|---|----------------------------------------------------------------------------------------------------------------------------|
+| [docs/checklist.md](docs/checklist.md) | приоритетный чек-лист: 35 пунктов, 24 PASS / 9 FAIL / 2 вопроса                                                            |
+| [docs/defects.md](docs/defects.md) | 5 дефектов (2 High, 3 Medium): приоритет с обоснованием, шаги, доказательства; последний найден кросс-браузерной проверкой |
+| [docs/report.md](docs/report.md) | инструкция запуска, версии, итог прогона в трёх браузерах, время, вопросы, риски, использование ИИ                         |
+| [tests/test_booking.py](tests/test_booking.py) | позитивный, негативный (8 наборов данных) и тест дефекта BUG-01 (`xfail strict`)                                           |
+| [docs/manual-checks.md](docs/manual-checks.md) | ручная проверка: 12 кейсов в Chrome 158, Firefox 161 и на iPhone 15 Pro Max                                              |
+| [docs/evidence/](docs/evidence/) | скриншоты-доказательства                                                                                                   |
+
+Запуск и итог (значок — результат той же команды в GitHub Actions):
+
+[![QA tests](https://github.com/arsuioo/rcsi-science/actions/workflows/tests.yml/badge.svg)](https://github.com/arsuioo/rcsi-science/actions/workflows/tests.yml)
+
+
+```bash
+docker compose run --build --rm tests
+# 10 passed, 1 xfailed — xfailed это test_discovered_defect (BUG-01)
+```
+
+В Firefox и WebKit тот же комплект прогнан локально: WebKit — тот же итог, Firefox — 9 passed, 1 failed
+(проявление BUG-05), 1 xfailed. Подробности в [docs/report.md](docs/report.md).
+
 ## Задача
 
 Проверьте одностраничную форму бронирования переговорной комнаты вручную и автоматизированно.
